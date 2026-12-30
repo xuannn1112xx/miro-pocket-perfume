@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2eee6">
+  <title>微旅 MÍRO — 隨身香氛</title>
+  <style>
+    :root{--ink:#302b25;--muted:#71695f;--paper:#f2eee6;--sand:#d9cbb5;--line:#b9ad9c;--accent:#8b5e43}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC",sans-serif}a{color:inherit;text-decoration:none}.nav{height:76px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #302b2518}.brand{font:26px Georgia,serif;letter-spacing:.18em}.navlinks{display:flex;gap:30px;font-size:12px;letter-spacing:.13em}.bag{border:1px solid var(--ink);border-radius:999px;min-width:42px;height:36px;padding:0 9px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;transition:background-color .2s ease,color .2s ease}.bag:hover{background:var(--ink);color:#fff}.cart-count{font-size:10px;min-width:14px}.cart-status{position:fixed;z-index:20;right:24px;bottom:24px;max-width:min(360px,calc(100vw - 32px));padding:14px 18px;background:var(--ink);color:#fff;font-size:13px;box-shadow:0 12px 28px #302b2533;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}.cart-status.is-active{opacity:1;transform:translateY(0)}
+    .scroll-progress{position:fixed;z-index:50;inset:0 0 auto;height:3px;background:#302b2518;pointer-events:none}.scroll-progress-bar{width:100%;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left center;will-change:transform}.skip-link{position:fixed;z-index:60;top:8px;left:8px;padding:10px 14px;background:var(--ink);color:#fff;transform:translateY(-160%);transition:transform .2s ease}.skip-link:focus{transform:translateY(0)}
+    .hero{min-height:670px;padding:65px 9vw 72px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;overflow:hidden;position:relative;background:radial-gradient(ellipse at 75% 48%,#fff9 0,transparent 43%),linear-gradient(128deg,#f5f1e9 4%,#eee5d6 54%,#dfd0ba 100%)}.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;z-index:0}.hero:before{width:340px;height:340px;border:1px solid #927f6250;border-radius:50%;right:5%;top:10%;box-shadow:0 0 0 35px #ffffff18,0 0 0 72px #927f6210;transform:translate3d(0,var(--hero-bg-y,0px),0);will-change:transform}.hero:after{width:160px;height:160px;border:1px solid #927f6235;transform:rotate(35deg);right:42%;bottom:-100px}.hero-copy,.product-stage{position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:.23em;color:var(--muted);margin:0 0 22px}.hero h1{font:clamp(54px,7vw,100px)/.94 Georgia,"Noto Serif TC",serif;letter-spacing:-.045em;font-weight:400;margin:0;max-width:650px}.hero p{font-size:16px;line-height:1.9;color:var(--muted);max-width:390px;margin:27px 0 30px}.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cta{display:inline-flex;align-items:center;gap:34px;padding:16px 20px;background:var(--ink);color:#fff;font-size:13px;letter-spacing:.05em;transform:translateY(0) scale(1);box-shadow:0 0 0 #302b2500;transition:background-color .25s ease,color .25s ease,transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease}.cta:hover,.cta:focus-visible{background:var(--accent);color:#fff;transform:translateY(-4px) scale(1.035);box-shadow:0 12px 24px #302b2533}.cta:active{transform:translateY(-1px) scale(.985);box-shadow:0 5px 10px #302b2524}.cta:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.cta span{font-size:18px}.cta-secondary{background:transparent;color:var(--ink);border:1px solid #554a3d8a}.cta-secondary:hover{color:#fff}.product-stage{min-height:500px;display:grid;place-items:center;position:relative;transform:translate3d(0,var(--hero-product-y,0px),0);will-change:transform}.product-photo{position:relative;z-index:1;display:block;width:min(100%,510px);height:auto;mix-blend-mode:multiply;filter:drop-shadow(0 24px 30px #55442b18);animation:photo-float 6s ease-in-out infinite}.stage-note{position:absolute;right:0;bottom:12px;color:var(--muted);font:10px Georgia,serif;letter-spacing:.2em}.reveal{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+    .intro{padding:118px 9vw;background:#e7dfd2;display:grid;grid-template-columns:.8fr 1.2fr;gap:9vw;align-items:start}.intro .eyebrow{margin-top:9px}.intro h2,.feature h2,.buy h2{font:clamp(36px,5vw,64px)/1.08 Georgia,"Noto Serif TC",serif;font-weight:400;margin:0 0 22px}.intro p{font-size:15px;line-height:2;color:var(--muted);max-width:570px;margin:0}.feature-list{display:flex;flex-direction:column;gap:34px}.feature-row{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:390px;background:#eee8dd}.feature-row:nth-child(even) .feature-image{order:2}.feature-row:nth-child(even) .feature-copy{order:1}.feature-image{min-height:390px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#e6dfd2,#d7c7b1)}.feature-image.flower{background:linear-gradient(145deg,#eadfda,#d7c1b7)}.feature-image.citrus{background:linear-gradient(145deg,#eee9d7,#d9d0a8)}.feature-image img{display:block;width:78%;height:78%;max-width:340px;max-height:320px;object-fit:contain;padding:0}.feature-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,72px)}.feature-copy h3{font:clamp(30px,4vw,48px)/1.1 Georgia,"Noto Serif TC",serif;font-weight:400;margin:14px 0}.feature-copy .scent-description{font-size:14px;line-height:1.9;color:var(--muted);margin:0 0 27px}.feature-points{border-top:1px solid var(--line);padding-top:18px}.feature-points strong{font-size:11px;letter-spacing:.13em;color:var(--accent);font-weight:500}.feature-points p{font-size:13px;line-height:1.8;margin:9px 0 0;color:var(--muted)}.feature{padding:115px 9vw}.feature-head{max-width:580px;margin-bottom:46px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}.feature-card{padding:25px 24px 18px 0;border-bottom:1px solid var(--line)}.feature-card+.feature-card{padding-left:24px;border-left:1px solid var(--line)}.num{font:12px Georgia,serif;letter-spacing:.15em;color:var(--accent)}.feature-card h3{font-size:17px;font-weight:500;margin:35px 0 10px}.feature-card p{font-size:13px;line-height:1.9;color:var(--muted);margin:0}.buy{padding:100px 9vw;background:#d9cbb5;display:flex;align-items:center;justify-content:space-between;gap:32px}.buy h2{max-width:600px;margin-bottom:14px}.buy p{color:#62594f;margin:0}.buy .cta{flex:none}.footer{padding:38px 9vw 28px;background:#eee8dd;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;font-size:11px;color:var(--muted);letter-spacing:.06em}.footer-brand{display:flex;flex-direction:column;gap:8px}.footer-brand b{font:21px Georgia,serif;letter-spacing:.18em;color:var(--ink)}.footer-brand span{font-size:10px}.footer-links,.footer-social{display:flex;align-items:center;gap:22px}.footer a{transition:color .2s ease,transform .2s ease}.footer a:hover,.footer a:focus-visible{color:var(--accent);transform:translateY(-2px)}.footer-social{justify-content:flex-end}.footer-bottom{grid-column:1/-1;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.08em}
+    .immersive{height:70vh;min-height:520px;max-height:780px;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;padding:7vw;color:#fff;background:#3b2c20}.immersive-bg{position:absolute;z-index:-2;inset:-5% 0;background-image:linear-gradient(90deg,#1e1915b8 0%,#1e19156b 44%,#1e191500 78%),url("miro-immersive-banner.png");background-position:68% center;background-size:cover;transform:translate3d(0,var(--parallax-y,0px),0) scale(1.06);will-change:transform}.immersive:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#2c21154d,transparent 48%)}.immersive-copy{max-width:650px}.immersive-copy .eyebrow{color:#f0e7d4}.immersive-copy h2{font:clamp(42px,7vw,92px)/.98 Georgia,"Noto Serif TC",serif;font-weight:400;letter-spacing:-.035em;margin:0 0 20px}.immersive-copy p{max-width:420px;color:#f5ede1;line-height:1.9;font-size:15px;margin:0 0 26px}.immersive-copy .cta{background:#f4eee3;color:#302b25}.immersive-copy .cta:hover{background:#d7c4a7}    .shop{padding:110px 9vw;background:#f7f4ee}.shop-intro{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:42px}.shop-intro h2{font:clamp(38px,5vw,66px)/1.05 Georgia,"Noto Serif TC",serif;font-weight:400;margin:0}.shop-intro p{max-width:330px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}.product-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;justify-content:center}.product-card{grid-column:span 2;background:#eee8dd;padding:18px;display:flex;flex-direction:column;text-align:center;opacity:0;transition:opacity .5s ease;transition-delay:var(--stagger,0ms)}.product-card:nth-child(4){grid-column:2/span 2}.product-card:nth-child(5){grid-column:4/span 2}.product-card.is-visible{opacity:1}.product-info{opacity:0;transform:translateY(20px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--stagger,0ms) + .18s)}.product-card.is-visible .product-info{opacity:1;transform:translateY(0)}.product-art img{opacity:0;transform:scale(.84);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--stagger,0ms) + .38s)}.product-card.is-visible .product-art img{opacity:1;transform:scale(1)}.product-art{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:transparent}img{max-width:100%}.feature-image img{width:100%;height:100%;object-fit:contain}.product-art img{position:relative;z-index:1;display:block;height:100%;width:100%;max-width:100%;object-fit:contain;object-position:50% 50%;align-self:center;margin:auto}.product-art:before{display:none;content:"";position:absolute;width:145px;height:145px;border:1px solid #806c5038;border-radius:50%;box-shadow:0 0 0 20px #fff2,0 0 0 40px #806c5010}.mini-bottle{position:relative;z-index:1;width:77px;height:125px;border:1px solid #7b6b56;border-radius:11px 11px 17px 17px;background:linear-gradient(100deg,#ffffffe0,#d9c8a9d9 54%,#faf4e9e8);box-shadow:12px 16px 24px #51432a24;display:grid;place-items:center}.mini-bottle:before{content:"";position:absolute;top:-20px;width:30px;height:20px;border:1px solid #766851;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#b4a17e,#f2eadb,#a99570)}.mini-bottle span{font:12px Georgia,serif;letter-spacing:.13em}.art-02{background:transparent}.art-03{background:transparent}.art-04{background:transparent}.art-05{background:transparent}.product-info{padding:20px 2px 4px;display:flex;flex-direction:column;align-items:center;flex:1;width:100%}.collection-visual{display:block;width:100%;height:auto;margin:0 0 34px}.product-info .num{font-size:10px}.product-info h3{font:26px/1.2 Georgia,"Noto Serif TC",serif;font-weight:400;margin:9px 0 7px}.product-info p{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 18px;min-height:42px;max-width:34ch}.size-label{font-size:10px;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}.size-options{display:flex;gap:8px;margin-bottom:15px}.size-option{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 8px;font:12px inherit;cursor:pointer;transition:.2s}.size-option:hover,.size-option[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}.product-buy{display:flex;justify-content:space-between;align-items:center;width:100%;border-top:1px solid #b9ad9c;padding-top:13px;font-size:12px}.add-to-cart{border:0;border-bottom:1px solid var(--ink);padding:0 0 3px;background:transparent;color:var(--ink);font-family:inherit;font-size:11px;letter-spacing:.06em;cursor:pointer;transition:color .2s ease,transform .2s ease}.add-to-cart:hover,.add-to-cart:focus-visible{color:var(--accent);transform:translateY(-2px)}.product-buy .selected-price{color:var(--muted);font-weight:500}
+    @keyframes photo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;will-change:auto!important}.reveal{opacity:1;transform:none}.product-card,.product-info,.product-art img{opacity:1;transform:none}}
+    @media(min-width:1200px){.hero{min-height:720px}.navlinks{gap:30px}.feature-row{grid-template-columns:1fr 1fr}.product-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+    @media(min-width:768px) and (max-width:1199px){.nav{padding:0 5vw}.navlinks{gap:18px;font-size:11px}.hero{padding-left:6vw;padding-right:6vw;gap:3vw;min-height:620px}.hero h1{font-size:clamp(56px,8vw,88px)}.product-stage{min-height:430px}.intro,.feature,.shop,.buy{padding-left:6vw;padding-right:6vw}.feature-copy{padding:clamp(24px,3.5vw,44px)}.feature-image{min-height:330px}.feature-image img{width:74%;height:74%;max-width:280px;max-height:270px;min-height:0}.product-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.product-card{padding:14px}.product-art{height:190px}.footer{padding-left:6vw;padding-right:6vw;grid-template-columns:1fr auto;}.footer-links{grid-column:1/-1;grid-row:2;justify-content:center}.footer-social{grid-column:2;grid-row:1}.footer-brand{grid-column:1;grid-row:1}}
+    @media(max-width:767px){.nav{height:64px;padding:0 6vw}.navlinks{gap:13px;font-size:9px}.navlinks a:nth-child(2){display:none}.hero{grid-template-columns:1fr;gap:10px;padding:75px 7vw 38px;min-height:auto}.hero h1{font-size:clamp(54px,15vw,84px)}.hero p{margin:22px 0}.product-stage{min-height:390px}.halo{width:290px}.bottle{width:190px;height:322px}.label{top:100px;height:110px}.shadow{bottom:26px}.stage-note{right:0;bottom:0}.intro{grid-template-columns:1fr;gap:26px;padding:78px 7vw}.feature{padding:80px 7vw}.feature-row{grid-template-columns:1fr;min-height:0}.feature-row:nth-child(even) .feature-image,.feature-row:nth-child(even) .feature-copy{order:initial}.feature-image{min-height:280px}.feature-image img{width:70%;height:70%;max-width:260px;max-height:240px;min-height:0}.feature-copy{padding:28px}.feature-card h3{margin:16px 0 7px}.shop{padding:78px 7vw}.immersive{height:64vh;min-height:480px;padding:9vw 7vw}.immersive-bg{background-position:70% center}.immersive-copy h2{font-size:clamp(40px,12vw,66px)}.shop-intro{align-items:start;flex-direction:column}.product-grid{grid-template-columns:1fr;gap:14px}.product-card,.product-card:nth-child(4),.product-card:nth-child(5){grid-column:1}.product-art{height:205px}.buy{padding:75px 7vw;align-items:flex-start;flex-direction:column}.footer{padding:30px 7vw 22px;grid-template-columns:1fr;gap:20px}.footer-links,.footer-social{justify-content:flex-start;flex-wrap:wrap;gap:16px}.footer-bottom{grid-column:1;flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <div class="scroll-progress" role="progressbar" aria-label="頁面閱讀進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="scroll-progress-bar"></div></div>
+  <header class="nav"><a class="brand" href="#top" aria-label="微旅首頁">MÍRO</a><nav class="navlinks" aria-label="主要導覽"><a href="#about">品牌理念</a><a href="#details">隨身特色</a><a href="#collection">香水系列</a><a href="#buy">選購</a></nav><a class="bag" href="#collection" aria-label="購物車，0 件商品"><span aria-hidden="true">＋</span><span class="cart-count" aria-live="polite">0</span></a></header>
+  <main id="top" tabindex="-1">
+    <section class="hero" id="main-content" aria-labelledby="hero-title" tabindex="-1"><div class="hero-copy"><p class="eyebrow">MÍRO PERSONAL SCENT / 01</p><h1 id="hero-title">A LITTLE<br>SCENT, GO.</h1><p>微旅・隨行淡香精。把喜歡的氣味收進掌心，讓每一段日常都帶著自己的節奏。</p><div class="hero-actions"><a class="cta" href="#collection">立即選購 <span aria-hidden="true">↗</span></a><a class="cta cta-secondary" href="#about">了解更多 <span aria-hidden="true">↓</span></a></div></div><div class="product-stage" aria-label="MÍRO 微旅隨身香水 10 ml 與 50 ml 瓶器概念圖"><img class="product-photo" src="miro-bottle-concept.png" alt="透明暖色玻璃的 MÍRO 香水瓶，展示 10 ml 隨身款與 50 ml 日常款"><span class="stage-note">CARRY YOUR MOMENT</span></div></section>
+    <section class="immersive" aria-labelledby="immersive-title"><div class="immersive-bg" aria-hidden="true"></div><div class="immersive-copy"><p class="eyebrow">A LITTLE SCENT, GO.</p><h2 id="immersive-title">把日常，<br>香成一段旅程。</h2><p>熟悉的氣味，陪你走進新的片刻。讓微旅成為每一次出發時，最輕巧的隨身記號。</p><a class="cta" href="#collection">探索五款香氣 <span aria-hidden="true">↗</span></a></div></section><section class="intro reveal" id="about"><p class="eyebrow">A SCENT THAT GOES WITH YOU</p><div><h2>日常很大，香氣可以很小。</h2><p>靈感來自那些說走就走的片刻。MÍRO 微旅以輕巧瓶身裝下細緻香氣，放進口袋、隨身包或旅行收納袋，想念熟悉氣味時，隨手就能補上。</p></div></section>
+    <section class="feature reveal" id="details"><div class="feature-head"><p class="eyebrow">PRODUCT & DETAILS</p><h2>產品與特色亮點</h2><p class="feature-lede">五款香氣，各有自己的氣味性格；瓶身保留同一份輕巧，陪你走進不同日常。</p></div><div class="feature-list"><article class="feature-row"><div class="feature-image"><img src="miro-cutout-sunwood.png" alt="日光木息香水瓶身"></div><div class="feature-copy"><span class="num">01 / FRESH WOODY</span><h3>日光木息</h3><p class="scent-description">明亮柑橘遇上柔暖雪松，乾淨俐落的木質氣息慢慢沉下來，像午後陽光落在熟悉的木桌上。</p><div class="feature-points"><strong>CORE FEATURE / 隨身也有完整香氣</strong><p>10 ml 精巧隨行，50 ml 日常瓶承接長時間使用；兩種容量共用清楚一致的香調識別。</p></div></div></article><article class="feature-row"><div class="feature-image flower"><img src="miro-cutout-whiteflower.png" alt="白花慢信香水瓶身"></div><div class="feature-copy"><span class="num">02 / SOFT FLORAL</span><h3>白花慢信</h3><p class="scent-description">白茶的清透與橙花的柔亮輕柔交疊，留下安靜細緻、貼近肌膚的花香。</p><div class="feature-points"><strong>CORE FEATURE / 輕柔不厚重</strong><p>適合日常近距離使用，細緻花香在柔和尾韻中延展，陪伴通勤與午後時光。</p></div></div></article><article class="feature-row"><div class="feature-image citrus"><img src="miro-cutout-citrus.png" alt="晴柚漫步香水瓶身"></div><div class="feature-copy"><span class="num">03 / CITRUS MUSK</span><h3>晴柚漫步</h3><p class="scent-description">葡萄柚的明亮果香帶出輕盈開場，柔和麝香收尾，像午後散步時迎面而來的微風。</p><div class="feature-points"><strong>CORE FEATURE / 清新易搭配</strong><p>清爽柑橘調適合白天與暖季，單獨使用輕快，也能和木質香氣交錯搭配。</p></div></div></article></div></section>
+    <section class="shop reveal" id="collection"><div class="shop-intro"><div><p class="eyebrow">FIND YOUR SCENT</p><h2>五種氣味，隨心帶著走。</h2></div><p>從清晨柑橘到夜色木質，挑一款適合此刻的香氣。每款皆提供 10 ml 隨身瓶與 50 ml 日常瓶。</p></div><img class="collection-visual" src="miro-five-bottle-family.png" alt="MÍRO 五款香水瓶身系列設計，同一瓶型以不同香調色彩區分"><div class="product-grid">
+      <article class="product-card"><div class="product-art"><img src="miro-cutout-sunwood.png" alt="日光木息香水瓶"></div><div class="product-info"><span class="num">01 / FRESH WOODY</span><h3>日光木息</h3><p>明亮柑橘遇上柔暖雪松，乾淨而安定。</p><span class="size-label">選擇容量</span><div class="size-options"><button class="size-option" type="button" aria-pressed="true" data-size="10 ml" data-price="NT$680">10 ml · NT$680</button><button class="size-option" type="button" aria-pressed="false" data-size="50 ml" data-price="NT$1,680">50 ml · NT$1,680</button></div><div class="product-buy"><span class="selected-price">NT$680</span><button class="add-to-cart" type="button">加入購物車</button></div></div></article>
+      <article class="product-card"><div class="product-art art-02"><img src="miro-cutout-whiteflower.png" alt="白花慢信香水瓶"></div><div class="product-info"><span class="num">02 / SOFT FLORAL</span><h3>白花慢信</h3><p>白茶與橙花輕柔交疊，清雅細緻。</p><span class="size-label">選擇容量</span><div class="size-options"><button class="size-option" type="button" aria-pressed="true" data-size="10 ml" data-price="NT$680">10 ml · NT$680</button><button class="size-option" type="button" aria-pressed="false" data-size="50 ml" data-price="NT$1,680">50 ml · NT$1,680</button></div><div class="product-buy"><span class="selected-price">NT$680</span><button class="add-to-cart" type="button">加入購物車</button></div></div></article>
+      <article class="product-card"><div class="product-art art-03"><img src="miro-cutout-citrus.png" alt="晴柚漫步香水瓶"></div><div class="product-info"><span class="num">03 / CITRUS MUSK</span><h3>晴柚漫步</h3><p>葡萄柚和柔和麝香，像午後散步的微風。</p><span class="size-label">選擇容量</span><div class="size-options"><button class="size-option" type="button" aria-pressed="true" data-size="10 ml" data-price="NT$680">10 ml · NT$680</button><button class="size-option" type="button" aria-pressed="false" data-size="50 ml" data-price="NT$1,680">50 ml · NT$1,680</button></div><div class="product-buy"><span class="selected-price">NT$680</span><button class="add-to-cart" type="button">加入購物車</button></div></div></article>
+      <article class="product-card"><div class="product-art art-04"><img src="miro-cutout-greenpath.png" alt="雨後青徑香水瓶"></div><div class="product-info"><span class="num">04 / GREEN AROMATIC</span><h3>雨後青徑</h3><p>青葉、鼠尾草與淡淡苔意，清新舒展。</p><span class="size-label">選擇容量</span><div class="size-options"><button class="size-option" type="button" aria-pressed="true" data-size="10 ml" data-price="NT$680">10 ml · NT$680</button><button class="size-option" type="button" aria-pressed="false" data-size="50 ml" data-price="NT$1,680">50 ml · NT$1,680</button></div><div class="product-buy"><span class="selected-price">NT$680</span><button class="add-to-cart" type="button">加入購物車</button></div></div></article>
+      <article class="product-card"><div class="product-art art-05"><img src="miro-cutout-ambernight.png" alt="暖橙夜航香水瓶"></div><div class="product-info"><span class="num">05 / AMBER SPICE</span><h3>暖橙夜航</h3><p>甜橙、琥珀與一絲辛香，溫潤留香。</p><span class="size-label">選擇容量</span><div class="size-options"><button class="size-option" type="button" aria-pressed="true" data-size="10 ml" data-price="NT$680">10 ml · NT$680</button><button class="size-option" type="button" aria-pressed="false" data-size="50 ml" data-price="NT$1,680">50 ml · NT$1,680</button></div><div class="product-buy"><span class="selected-price">NT$680</span><button class="add-to-cart" type="button">加入購物車</button></div></div></article>
+    </div></section>
+    <section class="buy reveal" id="buy"><div><p class="eyebrow">MÍRO / POCKET EAU DE PARFUM</p><h2>微旅・日光木息</h2><p>10 ml 隨身瓶　｜　50 ml 日常瓶</p></div><a class="cta" href="#collection">挑選香氣 <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="footer"><div class="footer-brand"><a href="#top" aria-label="MÍRO 回到首頁"><b>MÍRO</b></a><span>帶一點氣味，去想去的地方。</span></div><nav class="footer-links" aria-label="頁尾導覽"><a href="#about">品牌理念</a><a href="#details">隨身特色</a><a href="#collection">香水系列</a><a href="#buy">立即選購</a></nav><div class="footer-social"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="前往 Instagram">Instagram ↗</a></div><div class="footer-bottom"><span>© 2026 MÍRO SCENT. ALL RIGHTS RESERVED.</span><a href="mailto:hello@miro-scent.example">聯絡我們</a></div></footer>
+  <script>
+    const cartCount = document.querySelector(".cart-count");
+    const cartLink = document.querySelector(".bag");
+    const cartStatus = document.querySelector(".cart-status");
+    let cartItems = 0;
+    let cartStatusTimer;
+    document.querySelectorAll(".add-to-cart").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".product-card");
+        const name = card.querySelector("h3").textContent.trim();
+        const selected = card.querySelector(".size-option[aria-pressed=true]");
+        cartItems += 1;
+        cartCount.textContent = String(cartItems);
+        cartLink.setAttribute("aria-label", "購物車，" + String(cartItems) + " 件商品");
+        cartStatus.textContent = name + "（" + selected.dataset.size + "）已加入購物車";
+        cartStatus.classList.add("is-active");
+        window.clearTimeout(cartStatusTimer);
+        cartStatusTimer = window.setTimeout(() => cartStatus.classList.remove("is-active"), 2400);
+      });
+    });
+    const progressTrack = document.querySelector('.scroll-progress');
+    const progressBar = document.querySelector('.scroll-progress-bar');
+    const updateReadingProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressBar.style.transform = 'scaleX(' + String(progress) + ')';
+      progressTrack.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+    };
+    const revealElements = document.querySelectorAll('.reveal, .product-card');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16 });
+      revealElements.forEach((element, index) => { if (element.classList.contains('product-card')) element.style.setProperty('--stagger', String(index * 90) + 'ms'); revealObserver.observe(element); });
+    } else {
+      revealElements.forEach((element) => element.classList.add('is-visible'));
+    }
+    const parallaxSection = document.querySelector('.immersive');
+    const parallaxBackground = document.querySelector('.immersive-bg');
+    const heroSection = document.querySelector('.hero');
+    const heroProduct = document.querySelector('.product-stage');
+    let parallaxTicking = false;
+    const updateParallax = () => {
+      const heroBounds = heroSection.getBoundingClientRect();
+      if (heroBounds.bottom >= 0 && heroBounds.top <= window.innerHeight) {
+        const travel = window.innerHeight - heroBounds.top;
+        const heroMotionScale = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : (window.matchMedia('(max-width: 767px)').matches ? 0.18 : (window.matchMedia('(max-width: 1199px)').matches ? 0.65 : 1));
+        heroSection.style.setProperty('--hero-bg-y', String(travel * -0.045 * heroMotionScale) + 'px');
+        heroProduct.style.setProperty('--hero-product-y', String(travel * -0.13 * heroMotionScale) + 'px');
+      }
+      const bounds = parallaxSection.getBoundingClientRect();
+      if (bounds.bottom >= 0 && bounds.top <= window.innerHeight) {
+        const motionScale = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : (window.matchMedia("(max-width: 767px)").matches ? 0.18 : (window.matchMedia("(max-width: 1199px)").matches ? 0.65 : 1));
+        const offset = (window.innerHeight - bounds.top) * -0.11 * motionScale;
+        parallaxBackground.style.setProperty('--parallax-y', String(offset) + 'px');
+      }
+      parallaxTicking = false;
+    };
+    window.addEventListener('scroll', () => {
+      updateReadingProgress();
+      if (!parallaxTicking) {
+        window.requestAnimationFrame(updateParallax);
+        parallaxTicking = true;
+      }
+    }, { passive: true });
+    updateReadingProgress();
+    updateParallax();
+    window.addEventListener('resize', updateReadingProgress, { passive: true });
+    document.querySelectorAll('.product-card').forEach((card) => {
+      const sizeLabel = card.querySelector('.selected-price');
+      card.querySelectorAll('.size-option').forEach((button) => {
+        button.addEventListener('click', () => {
+          card.querySelectorAll('.size-option').forEach((option) => option.setAttribute('aria-pressed', 'false'));
+          button.setAttribute('aria-pressed', 'true');
+          sizeLabel.textContent = button.dataset.price;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
